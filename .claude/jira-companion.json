@@ -1,0 +1,39 @@
+{
+  "jiraDeployment": "cloud",
+  "projectKey": "RB",
+  "boardId": 5,
+  "statuses": {
+    "todo": "To Do",
+    "inProgress": "In Progress",
+    "review": "In Review",
+    "done": "Done"
+  },
+  "blocksLinkType": "Blocks (10000)",
+  "testIssueType": "Test (10027)",
+  "testLinkType": "Test (10007)",
+  "testStatuses": {
+    "inProgress": "In Progress",
+    "passed": "Done"
+  },
+  "testRun": {
+    "compose": "compose.test.yaml",
+    "files": ["Dockerfile.test"],
+    "url": "http://127.0.0.1:8099/",
+    "startSeconds": 120
+  },
+  "branchPattern": "{type}/{key}-{slug}",
+  "sprintField": "customfield_10020",
+  "useOriginalEstimate": true,
+  "jiraTicketDefinitionOfReady": {
+    "Story": ["who / why", "acceptance criteria"],
+    "Bug": ["steps to reproduce", "expected result", "actual result", "browser and device", "(optional) version / environment"],
+    "Task": ["what \"done\" means"],
+    "Epic": ["what \"done\" means"],
+    "Test": [],
+    "*": ["no unfinished \"is blocked by\" issue", "open questions in comments answered"]
+  },
+  "confluence": {
+    "spaceKey": "RB",
+    "specParentPageId": "17498118"
+  }
+}
