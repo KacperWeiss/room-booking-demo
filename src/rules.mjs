@@ -13,6 +13,8 @@ export const MAX_DAYS_AHEAD = 30;
 
 const SHORTEST = 30;
 const LONGEST = 4 * 60;
+const MAX_NAME = 100;
+const MAX_EMAIL = 254;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const minutes = (time) => {
@@ -20,6 +22,16 @@ const minutes = (time) => {
   if (!match || match[1] > 23 || match[2] > 59) return null;
   return Number(match[1]) * 60 + Number(match[2]);
 };
+
+/** '8:00' as '08:00'; anything else stays as it is. */
+export const padTime = (time) => (/^\d:\d{2}$/.test(time) ? `0${time}` : time);
+
+/** Every half hour of the opening hours, the closing time included: '08:00', '08:30', ... */
+export const TIMES = Array.from({ length: (minutes(OPEN.to) - minutes(OPEN.from)) / 30 + 1 }, (_, i) => {
+  const at = minutes(OPEN.from) + i * 30;
+  return padTime(`${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`);
+});
+
 const date = (day) => {
   const at = new Date(`${day}T00:00:00Z`);
   return /^\d{4}-\d{2}-\d{2}$/.test(day ?? '') && !Number.isNaN(+at) && at.toISOString().startsWith(day) ? at : null;
@@ -28,8 +40,14 @@ const date = (day) => {
 /** What is wrong with a booking: { field: message }. An empty object: nothing. */
 export function checkBooking({ name, email, day, start, end }, now = officeNow()) {
   const problems = {};
-  if (!name?.trim()) problems.name = 'Enter your name.';
-  if (!EMAIL.test(email?.trim() ?? '')) problems.email = 'Enter a valid e-mail address.';
+  const who = name?.trim() ?? '';
+  if (!who) problems.name = 'Enter your name.';
+  else if (who.length > MAX_NAME) problems.name = `A name is at most ${MAX_NAME} characters long.`;
+
+  // The length comes first: EMAIL is slow on very long text.
+  const address = email?.trim() ?? '';
+  if (address.length > MAX_EMAIL) problems.email = `An e-mail address is at most ${MAX_EMAIL} characters long.`;
+  else if (!EMAIL.test(address)) problems.email = 'Enter a valid e-mail address.';
 
   const on = date(day);
   if (!on) problems.day = 'Choose a day.';

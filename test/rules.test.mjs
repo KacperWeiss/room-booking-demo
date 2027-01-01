@@ -15,6 +15,15 @@ test('a name and a valid e-mail are required', () => {
   assert.deepEqual(fields({ name: undefined, email: undefined }), ['name', 'email']);
 });
 
+test('a name has at most 100 characters, an e-mail 254, without the spaces around them', () => {
+  const email = (length) => 'x'.repeat(length - '@example.com'.length) + '@example.com';
+  assert.deepEqual(fields({ name: ` ${'x'.repeat(100)} `, email: ` ${email(254)} ` }), []);
+  assert.deepEqual(checkBooking({ ...GOOD, name: 'x'.repeat(101), email: email(255) }, NOW), {
+    name: 'A name is at most 100 characters long.',
+    email: 'An e-mail address is at most 254 characters long.',
+  });
+});
+
 test('only in the opening hours, Monday to Friday', () => {
   assert.deepEqual(fields({ day: '2027-01-09' }), ['day']);
   assert.deepEqual(fields({ start: '7:30', end: '8:30' }), ['start']);

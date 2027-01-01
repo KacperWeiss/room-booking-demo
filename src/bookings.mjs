@@ -6,6 +6,15 @@ import { fileURLToPath } from 'node:url';
 
 const DEFAULT_FILE = fileURLToPath(new URL('../data/bookings.json', import.meta.url));
 
+/** The store does not take this booking. `problems` is { field: message }, like the result of checkBooking. */
+export class BookingRefused extends Error {
+  constructor(problems) {
+    super('The booking was refused');
+    this.name = 'BookingRefused';
+    this.problems = problems;
+  }
+}
+
 /** A store of bookings in one JSON file. Use one store per file: the writes of a store wait for each other. */
 export function createBookingStore(file = DEFAULT_FILE) {
   let queue = Promise.resolve();
@@ -40,7 +49,7 @@ export function createBookingStore(file = DEFAULT_FILE) {
       return (await readAll()).find((booking) => booking.token === token);
     },
 
-    /** Saves a booking of a room or of one piece of an item; returns it with its link token. */
+    /** Saves a booking of a room or of one piece of an item; returns it with its link token. May reject with BookingRefused. */
     add({ kind, itemId, day, start, end, name, email }) {
       return inTurn(async () => {
         const booking = { token: randomBytes(24).toString('base64url'), kind, itemId, day, start, end, name, email };
