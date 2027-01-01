@@ -1,0 +1,5 @@
+[
+  { "id": "projector", "name": "Portable projector", "count": 2 },
+  { "id": "camera", "name": "Conference camera", "count": 1 },
+  { "id": "laptop", "name": "Spare laptop", "count": 3 }
+]

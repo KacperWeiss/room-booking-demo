@@ -1,0 +1,6 @@
+[
+  { "id": "oak", "name": "Oak", "floor": 1, "seats": 4, "features": ["Screen"] },
+  { "id": "birch", "name": "Birch", "floor": 1, "seats": 8, "features": ["Screen", "Video calls"] },
+  { "id": "maple", "name": "Maple", "floor": 2, "seats": 12, "features": ["Projector", "Video calls", "Whiteboard"] },
+  { "id": "willow", "name": "Willow", "floor": 2, "seats": 2, "features": [] }
+]
