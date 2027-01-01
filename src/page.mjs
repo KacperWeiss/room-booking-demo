@@ -1,5 +1,6 @@
 // The HTML of the office page.
 import { byFloor } from './office.mjs';
+import { OPENING_HOURS } from './rules.mjs';
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -38,7 +39,7 @@ export function officePage(rooms, equipment) {
   <body>
     <header>
       <h1>Hillside Office</h1>
-      <p>Meeting rooms and equipment. The office is open Monday to Friday, 8:00 to 18:00.</p>
+      <p>Meeting rooms and equipment. The office is open ${OPENING_HOURS}.</p>
     </header>
     <main>${byFloor(rooms).map(floorSection).join('')}
       <section>
