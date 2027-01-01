@@ -1,0 +1,10 @@
+# The application for manual tests: a fresh copy of data/ at every start.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+    ports: ["127.0.0.1:8099:3000"]
