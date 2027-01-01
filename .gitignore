@@ -2,3 +2,5 @@ node_modules/
 .claude/settings.local.json
 .claude/jira-companion.local.json
 .jira-companion/
+data/bookings.json
+data/bookings.json.tmp
