@@ -44,7 +44,18 @@ function readBody(request) {
   });
 }
 
+/** Was the form sent by a page of another site? Old browsers send only Origin, tools that are not browsers neither. */
+function fromOtherSite({ 'sec-fetch-site': site, origin, host }) {
+  if (site !== undefined) return site !== 'same-origin';
+  if (origin === undefined) return false;
+  return !URL.canParse(origin) || new URL(origin).host !== host?.toLowerCase();
+}
+
 async function bookRoom(request, room, { bookings, now }) {
+  if (fromOtherSite(request.headers)) {
+    request.resume(); // the body is thrown away unread
+    return { ...json({ error: 'Forbidden' }, 403), headers: { connection: 'close' } };
+  }
   const type = (request.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
   if (type !== FORM_TYPE) return json({ error: 'Unsupported media type' }, 415);
   const body = await readBody(request);

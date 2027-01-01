@@ -13,6 +13,8 @@ export const MAX_DAYS_AHEAD = 30;
 
 const SHORTEST = 30;
 const LONGEST = 4 * 60;
+const MAX_NAME = 100;
+const MAX_EMAIL = 254;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const minutes = (time) => {
@@ -38,8 +40,14 @@ const date = (day) => {
 /** What is wrong with a booking: { field: message }. An empty object: nothing. */
 export function checkBooking({ name, email, day, start, end }, now = officeNow()) {
   const problems = {};
-  if (!name?.trim()) problems.name = 'Enter your name.';
-  if (!EMAIL.test(email?.trim() ?? '')) problems.email = 'Enter a valid e-mail address.';
+  const who = name?.trim() ?? '';
+  if (!who) problems.name = 'Enter your name.';
+  else if (who.length > MAX_NAME) problems.name = `A name is at most ${MAX_NAME} characters long.`;
+
+  // The length comes first: EMAIL is slow on very long text.
+  const address = email?.trim() ?? '';
+  if (address.length > MAX_EMAIL) problems.email = `An e-mail address is at most ${MAX_EMAIL} characters long.`;
+  else if (!EMAIL.test(address)) problems.email = 'Enter a valid e-mail address.';
 
   const on = date(day);
   if (!on) problems.day = 'Choose a day.';

@@ -7,7 +7,8 @@ It is the example project of Jira Companion, a Claude Code plugin that goes from
 ## Run it
 
 ```bash
-npm start     # http://localhost:3000 (PORT changes the port, HOST the address it listens on)
+npm start     # http://localhost:3000 (PORT changes the port, HOST the address it listens on,
+              # OFFICE_TIME_ZONE the office's time zone, e.g. Europe/Warsaw; default: this computer's)
 npm test      # node:test, Node.js 22+
 ```
 

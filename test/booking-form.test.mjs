@@ -25,6 +25,7 @@ async function startApp(t, change = {}) {
 }
 
 const post = (url, values) => fetch(url, { method: 'POST', body: new URLSearchParams(values) });
+const postWith = (url, headers) => fetch(url, { method: 'POST', headers, body: new URLSearchParams(GOOD) });
 
 const control = (page, id) => new RegExp(`<input id="${id}"[^>]*>|<select id="${id}".*?</select>`, 's').exec(page)?.[0];
 const typedValue = (page, id) => {
@@ -141,6 +142,59 @@ test('an unknown room, another method, another type and too much data are refuse
   assert.equal(tooBig.status, 413);
   assert.equal(tooBig.headers.get('connection'), 'close');
   assert.deepEqual(await store.list(), []);
+});
+
+test('too long values show a message next to their field and stay; the longest name is booked', async (t) => {
+  const { url, store } = await startApp(t);
+  const typed = { ...GOOD, name: 'x'.repeat(101), email: `${'x'.repeat(243)}@example.com` };
+  const response = await post(`${url}/rooms/oak/book`, typed);
+  const page = await response.text();
+  assert.equal(response.status, 422);
+  assertProblem(page, 'name', 'A name is at most 100 characters long.');
+  assertProblem(page, 'email', 'An e-mail address is at most 254 characters long.');
+  assert.deepEqual(typedValues(page), typed);
+  assert.deepEqual(await store.list(), []);
+
+  const longest = 'x'.repeat(100);
+  assert.equal((await post(`${url}/rooms/oak/book`, { ...GOOD, name: longest })).status, 201);
+  assert.equal((await store.list())[0].name, longest);
+});
+
+test('a form from another site is refused and nothing is stored', async (t) => {
+  const { url, store } = await startApp(t);
+  const refused = [
+    { 'sec-fetch-site': 'cross-site' },
+    { 'sec-fetch-site': 'same-site' },
+    { 'sec-fetch-site': 'cross-site', origin: url },
+    { origin: 'http://other.example.com' },
+    { origin: 'null' },
+  ];
+  for (const headers of refused) {
+    const response = await postWith(`${url}/rooms/oak/book`, headers);
+    assert.equal(response.status, 403, JSON.stringify(headers));
+    assert.deepEqual(await response.json(), { error: 'Forbidden' });
+    assert.equal(response.headers.get('connection'), 'close');
+  }
+  assert.deepEqual(await store.list(), []);
+});
+
+test('a form from the same origin is accepted', async (t) => {
+  const { url, store } = await startApp(t);
+  const accepted = [{ 'sec-fetch-site': 'same-origin' }, { origin: url }];
+  for (const headers of accepted) {
+    assert.equal((await postWith(`${url}/rooms/oak/book`, headers)).status, 201, JSON.stringify(headers));
+  }
+  assert.equal((await store.list()).length, accepted.length);
+});
+
+test('an unexpected error of the store is logged and answers 500', async (t) => {
+  const error = new Error('The disk is full');
+  const log = t.mock.method(console, 'error', () => {});
+  const { url } = await startApp(t, { add: async () => { throw error; } });
+  const response = await post(`${url}/rooms/oak/book`, GOOD);
+  assert.equal(response.status, 500);
+  assert.deepEqual(await response.json(), { error: 'Something went wrong' });
+  assert.deepEqual(log.mock.calls.map((call) => call.arguments), [[error]]);
 });
 
 test('the office page says how to book; equipment has no Book link', async (t) => {
