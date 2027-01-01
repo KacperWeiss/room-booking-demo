@@ -1,0 +1,759 @@
+{
+  "version": 1,
+  "title": "Hillside Office: online room booking",
+  "language": "en",
+  "theme": {
+    "accent": "#1f5f8b",
+    "font": "system"
+  },
+  "screens": [
+    {
+      "id": "office",
+      "title": "Office page",
+      "data": true,
+      "notApplicable": {
+        "empty": "The office always has rooms",
+        "loading": "The server sends finished pages",
+        "error": "The server sends finished pages"
+      },
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "color": "#1f2933",
+          "background": "#f5f7fa"
+        },
+        "children": [
+          {
+            "type": "heading",
+            "text": "Hillside Office",
+            "level": 1
+          },
+          {
+            "type": "text",
+            "text": "Meeting rooms and equipment. The office is open Monday to Friday, 8:00 to 18:00.",
+            "style": {
+              "color": "#52606d"
+            }
+          },
+          {
+            "type": "card",
+            "id": "floor-1",
+            "title": "Floor 1",
+            "style": {
+              "background": "#ffffff",
+              "borderColor": "#d9e2ec"
+            },
+            "children": [
+              {
+                "type": "stack",
+                "style": {
+                  "direction": "row",
+                  "justify": "between",
+                  "alignItems": "center"
+                },
+                "children": [
+                  {
+                    "type": "stack",
+                    "style": {
+                      "gap": "xs",
+                      "direction": "column",
+                      "alignItems": "start"
+                    },
+                    "children": [
+                      {
+                        "type": "stack",
+                        "style": {
+                          "gap": "s",
+                          "direction": "row",
+                          "alignItems": "center"
+                        },
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Oak"
+                          },
+                          {
+                            "type": "badge",
+                            "label": "4 seats"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Screen"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "button",
+                    "label": "Book",
+                    "variant": "link",
+                    "to": {
+                      "screen": "booking-form"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "stack",
+                "style": {
+                  "direction": "row",
+                  "justify": "between",
+                  "alignItems": "center"
+                },
+                "children": [
+                  {
+                    "type": "stack",
+                    "style": {
+                      "gap": "xs",
+                      "direction": "column",
+                      "alignItems": "start"
+                    },
+                    "children": [
+                      {
+                        "type": "stack",
+                        "style": {
+                          "gap": "s",
+                          "direction": "row",
+                          "alignItems": "center"
+                        },
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Birch"
+                          },
+                          {
+                            "type": "badge",
+                            "label": "8 seats"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Screen, Video calls"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "button",
+                    "label": "Book",
+                    "variant": "link",
+                    "to": {
+                      "screen": "booking-form"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "card",
+            "id": "floor-2",
+            "title": "Floor 2",
+            "style": {
+              "background": "#ffffff",
+              "borderColor": "#d9e2ec"
+            },
+            "children": [
+              {
+                "type": "stack",
+                "style": {
+                  "direction": "row",
+                  "justify": "between",
+                  "alignItems": "center"
+                },
+                "children": [
+                  {
+                    "type": "stack",
+                    "style": {
+                      "gap": "xs",
+                      "direction": "column",
+                      "alignItems": "start"
+                    },
+                    "children": [
+                      {
+                        "type": "stack",
+                        "style": {
+                          "gap": "s",
+                          "direction": "row",
+                          "alignItems": "center"
+                        },
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Maple"
+                          },
+                          {
+                            "type": "badge",
+                            "label": "12 seats"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Projector, Video calls, Whiteboard"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "button",
+                    "label": "Book",
+                    "variant": "link",
+                    "to": {
+                      "screen": "booking-form"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "stack",
+                "style": {
+                  "direction": "row",
+                  "justify": "between",
+                  "alignItems": "center"
+                },
+                "children": [
+                  {
+                    "type": "stack",
+                    "style": {
+                      "gap": "s",
+                      "direction": "row",
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "Willow"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "2 seats"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "button",
+                    "label": "Book",
+                    "variant": "link",
+                    "to": {
+                      "screen": "booking-form"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "card",
+            "id": "equipment",
+            "title": "Equipment",
+            "style": {
+              "background": "#ffffff",
+              "borderColor": "#d9e2ec"
+            },
+            "children": [
+              {
+                "type": "stack",
+                "style": {
+                  "direction": "row",
+                  "justify": "between",
+                  "alignItems": "center"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Portable projector\n2 in the office"
+                  },
+                  {
+                    "type": "button",
+                    "label": "Book",
+                    "variant": "link",
+                    "to": {
+                      "screen": "booking-form"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "stack",
+                "style": {
+                  "direction": "row",
+                  "justify": "between",
+                  "alignItems": "center"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Conference camera\n1 in the office"
+                  },
+                  {
+                    "type": "button",
+                    "label": "Book",
+                    "variant": "link",
+                    "to": {
+                      "screen": "booking-form"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "stack",
+                "style": {
+                  "direction": "row",
+                  "justify": "between",
+                  "alignItems": "center"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Spare laptop\n3 in the office"
+                  },
+                  {
+                    "type": "button",
+                    "label": "Book",
+                    "variant": "link",
+                    "to": {
+                      "screen": "booking-form"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "label": "Front desk: bookings by day",
+            "variant": "link",
+            "to": {
+              "screen": "front-desk"
+            }
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Rooms and equipment"
+        }
+      ]
+    },
+    {
+      "id": "booking-form",
+      "title": "Booking form",
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "color": "#1f2933",
+          "background": "#f5f7fa"
+        },
+        "children": [
+          {
+            "type": "button",
+            "label": "Back to the office page",
+            "variant": "link",
+            "to": {
+              "screen": "office"
+            }
+          },
+          {
+            "type": "heading",
+            "text": "Book Oak",
+            "level": 1
+          },
+          {
+            "type": "text",
+            "text": "Monday to Friday, 8:00 to 18:00, starting and ending on the same day. 30 minutes to 4 hours, at most 30 days ahead. Times are full or half hours.",
+            "variant": "muted"
+          },
+          {
+            "type": "card",
+            "id": "form",
+            "style": {
+              "background": "#ffffff",
+              "borderColor": "#d9e2ec"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "day",
+                "label": "Day",
+                "value": "Tuesday, 12 January 2027",
+                "required": true
+              },
+              {
+                "type": "alert",
+                "id": "taken",
+                "text": "Oak is already taken on this day:\n10:00 to 11:00\n14:00 to 15:30",
+                "tone": "info"
+              },
+              {
+                "type": "select",
+                "id": "start",
+                "label": "Start",
+                "value": "11:00",
+                "required": true,
+                "options": [
+                  "10:30",
+                  "11:00",
+                  "11:30",
+                  "12:00"
+                ]
+              },
+              {
+                "type": "select",
+                "id": "end",
+                "label": "End",
+                "value": "12:00",
+                "required": true,
+                "options": [
+                  "11:30",
+                  "12:00",
+                  "12:30",
+                  "13:00"
+                ]
+              },
+              {
+                "type": "input",
+                "id": "name",
+                "label": "Name",
+                "value": "Jane Doe",
+                "required": true
+              },
+              {
+                "type": "input",
+                "id": "email",
+                "label": "Work e-mail",
+                "value": "jane.doe@example.com",
+                "required": true
+              },
+              {
+                "type": "button",
+                "label": "Book",
+                "to": {
+                  "screen": "confirmation"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Filled in"
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Invalid entries",
+          "replace": {
+            "start": {
+              "type": "select",
+              "id": "start",
+              "label": "Start",
+              "value": "10:30",
+              "required": true,
+              "error": "Oak is taken from 10:00 to 11:00 on this day.",
+              "options": [
+                "10:30",
+                "11:00",
+                "11:30",
+                "12:00"
+              ]
+            },
+            "end": {
+              "type": "select",
+              "id": "end",
+              "label": "End",
+              "value": "11:30",
+              "required": true,
+              "options": [
+                "11:30",
+                "12:00",
+                "12:30",
+                "13:00"
+              ]
+            },
+            "email": {
+              "type": "input",
+              "id": "email",
+              "label": "Work e-mail",
+              "value": "jane.doe@example",
+              "required": true,
+              "error": "Enter a valid e-mail address."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmation",
+      "title": "Confirmation page",
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "color": "#1f2933",
+          "background": "#f5f7fa"
+        },
+        "children": [
+          {
+            "type": "heading",
+            "text": "Booking confirmed",
+            "level": 1
+          },
+          {
+            "type": "card",
+            "id": "details",
+            "style": {
+              "background": "#ffffff",
+              "borderColor": "#d9e2ec"
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Room: Oak\nDay: Tuesday, 12 January 2027\nTime: 11:00 to 12:00\nName: Jane Doe"
+              }
+            ]
+          },
+          {
+            "type": "alert",
+            "text": "Keep this link. It is the only way to see or cancel the booking.",
+            "tone": "warning"
+          },
+          {
+            "type": "button",
+            "label": "Open your booking",
+            "variant": "link",
+            "to": {
+              "screen": "booking"
+            }
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Booked"
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "title": "Booking page",
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "color": "#1f2933",
+          "background": "#f5f7fa"
+        },
+        "children": [
+          {
+            "type": "heading",
+            "text": "Your booking",
+            "level": 1
+          },
+          {
+            "type": "card",
+            "id": "details",
+            "style": {
+              "background": "#ffffff",
+              "borderColor": "#d9e2ec"
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Room: Oak\nDay: Tuesday, 12 January 2027\nTime: 11:00 to 12:00\nName: Jane Doe"
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "id": "cancel",
+            "label": "Cancel booking",
+            "variant": "danger",
+            "to": {
+              "screen": "booking",
+              "state": "cancelled"
+            }
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Before the start"
+        },
+        {
+          "id": "started",
+          "kind": "custom",
+          "title": "After the start",
+          "replace": {
+            "cancel": {
+              "type": "alert",
+              "id": "cancel",
+              "text": "This booking has started, so it cannot be cancelled.",
+              "tone": "info"
+            }
+          }
+        },
+        {
+          "id": "cancelled",
+          "kind": "custom",
+          "title": "Cancelled",
+          "replace": {
+            "details": {
+              "type": "alert",
+              "id": "details",
+              "text": "This booking is cancelled.",
+              "tone": "success"
+            },
+            "cancel": {
+              "type": "button",
+              "id": "cancel",
+              "label": "Go to the office page",
+              "variant": "link",
+              "to": {
+                "screen": "office"
+              }
+            }
+          }
+        },
+        {
+          "id": "not-found",
+          "kind": "error",
+          "title": "Not found",
+          "replace": {
+            "details": {
+              "type": "error",
+              "id": "details",
+              "title": "Booking not found",
+              "text": "This link does not belong to a booking.",
+              "action": "Go to the office page",
+              "to": {
+                "screen": "office"
+              }
+            },
+            "cancel": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-desk",
+      "title": "Front desk list",
+      "notApplicable": {
+        "loading": "The server sends finished pages",
+        "error": "The server sends finished pages"
+      },
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "color": "#1f2933",
+          "background": "#f5f7fa"
+        },
+        "children": [
+          {
+            "type": "button",
+            "label": "Back to the office page",
+            "variant": "link",
+            "to": {
+              "screen": "office"
+            }
+          },
+          {
+            "type": "heading",
+            "text": "Front desk: bookings",
+            "level": 1
+          },
+          {
+            "type": "input",
+            "id": "day",
+            "label": "Day",
+            "value": "Tuesday, 12 January 2027"
+          },
+          {
+            "type": "button",
+            "id": "show",
+            "label": "Show",
+            "variant": "secondary"
+          },
+          {
+            "type": "table",
+            "id": "bookings",
+            "columns": [
+              "Room or item",
+              "Time",
+              "Name"
+            ],
+            "rows": [
+              [
+                "Maple",
+                "09:00 to 10:30",
+                "Alex Morgan"
+              ],
+              [
+                "Oak",
+                "10:00 to 11:00",
+                "Sam Taylor"
+              ],
+              [
+                "Oak",
+                "11:00 to 12:00",
+                "Jane Doe"
+              ],
+              [
+                "Portable projector",
+                "13:00 to 14:00",
+                "Tom Reed"
+              ],
+              [
+                "Oak",
+                "14:00 to 15:30",
+                "Priya Shah"
+              ]
+            ],
+            "style": {
+              "background": "#ffffff",
+              "borderColor": "#d9e2ec"
+            }
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Bookings of a day"
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "No bookings",
+          "replace": {
+            "day": {
+              "type": "input",
+              "id": "day",
+              "label": "Day",
+              "value": "Friday, 15 January 2027"
+            },
+            "bookings": {
+              "type": "empty",
+              "id": "bookings",
+              "title": "No bookings",
+              "text": "There are no bookings on this day."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
