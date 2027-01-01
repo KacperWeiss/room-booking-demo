@@ -17,9 +17,12 @@ npm test      # node:test, Node.js 22+
 | --- | --- |
 | `data/rooms.json` | the rooms: name, floor, seats, features |
 | `data/equipment.json` | the equipment: name and how many there are |
+| `data/bookings.json` | the bookings, created with the first one; names and e-mails, so git ignores it |
 | `src/office.mjs` | reading the data and grouping the rooms |
-| `src/page.mjs` | the HTML of the page |
-| `src/server.mjs` | the web server: `/`, `GET /api/rooms`, `GET /api/equipment` |
+| `src/rules.mjs` | the rules of a booking: opening hours, length, how far ahead |
+| `src/bookings.mjs` | saving and reading the bookings |
+| `src/page.mjs` | the HTML of the pages |
+| `src/server.mjs` | the web server: `/`, `GET` and `POST /rooms/<id>/book`, `GET /api/rooms`, `GET /api/equipment` |
 | `test/` | the tests |
 
 ## License
